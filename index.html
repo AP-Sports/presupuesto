@@ -1,44 +1,641 @@
-<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#17365d"><title>Presupuesto AP Sports</title>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17365d">
+<title>Presupuesto AP Sports</title>
+
 <style>
-:root{--navy:#17365d;--blue:#245b8f;--bg:#f3f6fa;--line:#d9e1ea;--muted:#647184}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1e2938;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:var(--navy);color:white;padding:22px 18px;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #10243d22}header .small{font-size:12px;opacity:.8;letter-spacing:.08em}header h1{font-size:21px;margin:2px 0 0}
-main{max-width:760px;margin:0 auto;padding:16px 12px 100px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin:0 0 13px;box-shadow:0 2px 8px #17365d08}
-h2{font-size:16px;color:var(--navy);margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field.full{grid-column:1/-1}
-label{font-size:13px;font-weight:650;color:#48566a}input,textarea{width:100%;min-width:0;border:1px solid #cbd5e1;border-radius:9px;padding:12px;background:#fff;color:#1e2938;font:inherit;outline:none}
-input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #245b8f1c}textarea{resize:vertical;min-height:72px}.fixed{background:#f7f9fc;color:#526174;padding:11px;border-radius:9px;font-size:13px}
-.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fbfcfe}.itemtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:700;color:var(--navy)}
-.itemgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.itemgrid .desc{grid-column:1/-1}.itemtotal{display:flex;justify-content:flex-end;margin-top:8px;font-weight:700;color:var(--navy)}
-button{border:0;border-radius:10px;padding:12px 15px;font:600 15px system-ui;cursor:pointer}.add{background:#e8f0f8;color:var(--navy);width:100%;margin-top:4px}.remove{background:#fff0f0;color:#a33;padding:6px 10px;font-size:12px}
-.summary{background:#f4f8fc;border-radius:12px;padding:13px}.sumrow{display:flex;justify-content:space-between;padding:5px 0;color:#526174}.sumrow.total{border-top:1px solid #cbd5e1;margin-top:6px;padding-top:12px;color:var(--navy);font-size:20px;font-weight:800}
-.actions{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom));display:flex;gap:9px;justify-content:center;z-index:6}.actions button{flex:1;max-width:360px}.primary{background:var(--navy);color:white}.secondary{background:#e8eef5;color:var(--navy)}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions button{font-size:14px;padding:12px 8px}}
-@page{size:A4 portrait;margin:8mm}
-@media print{html,body{width:194mm;background:white;font-size:10px;line-height:1.22}header,.actions,.no-print{display:none!important}main{padding:0;margin:0;width:100%;max-width:none}.card{box-shadow:none;border:0;border-radius:0;padding:4px 0;margin:0;break-inside:avoid}.card h2{font-size:11px;margin:0 0 4px}.fixed{padding:4px;font-size:10px}input,textarea{border:0;border-radius:0;padding:1px 0;box-shadow:none!important;background:transparent;font-size:10px;line-height:1.15}textarea{min-height:26px}.item{break-inside:avoid;padding:4px;margin:3px 0}.itemtop{margin-bottom:3px}.itemgrid{gap:5px}.itemtotal{margin-top:3px}.summary{background:white;border:1px solid #bbb;padding:5px}.sumrow{padding:2px 0}.sumrow.total{font-size:14px;padding-top:5px}.seller-print{display:flex!important;align-items:center;gap:10px;margin-bottom:5px}.seller-print img{width:82px;height:auto;max-height:36px;object-fit:contain}.seller-print .fixed{flex:1}}
-.seller-print{display:flex;align-items:center;gap:12px}.seller-print img{width:110px;height:auto;max-height:55px;object-fit:contain}
-</style></head><body>
-<header><div class="small">PRESUPUESTO</div><h1>Nuevo presupuesto</h1></header><main>
-<section class="card"><h2>Datos del vendedor</h2><div class="seller-print"><img src="logo-ap-sports.webp" alt="AP Sports"><div class="fixed"><b>Ojeda Erica Sabrina</b><br>Francia 363, Moreno, Buenos Aires<br>Tel. 1130093257 · CUIT 27-31555802-1</div></div></section>
-<section class="card"><h2>Datos del comprador</h2><div class="grid">
-<div class="field full"><label for="buyer">Nombre / razón social</label><input id="buyer" autocomplete="name" placeholder="Nombre del comprador"></div>
-<div class="field full"><label for="address">Dirección</label><input id="address" autocomplete="street-address" placeholder="Dirección"></div>
-<div class="field"><label for="cuit">CUIT</label><input id="cuit" inputmode="numeric" placeholder="CUIT"></div>
-</div></section>
-<section class="card"><h2>Datos del presupuesto</h2><div class="grid"><div class="field"><label for="date">Fecha</label><input id="date" type="date"></div><div class="field"><label for="validity">Validez (días)</label><input id="validity" type="number" min="0" inputmode="numeric" placeholder="Ej. 10"></div></div></section>
-<section class="card"><h2>Productos o servicios</h2><div id="items"></div><button class="add no-print" type="button" onclick="addItem()">＋ Agregar producto o servicio</button></section>
-<section class="card"><h2>Costo de envío</h2><div class="field"><label for="shipping">Costo de envío ($)</label><input id="shipping" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div></section>
-<section class="card"><h2>Condiciones</h2><div class="grid"><div class="field full"><label for="payment">Forma de pago</label><input id="payment" placeholder="Ej. Transferencia bancaria"></div><div class="field full"><label for="delivery">Forma de envío / entrega</label><textarea id="delivery" placeholder="Indicar modalidad y quién asume el costo"></textarea></div></div></section>
-<section class="card"><h2>Resumen</h2><div class="summary"><div class="sumrow"><span>Subtotal</span><b id="subtotal">$ 0</b></div><div class="sumrow"><span>Envío</span><b id="shipview">$ 0</b></div><div class="sumrow total"><span>Total</span><span id="grand">$ 0</span></div></div></section>
-</main><div class="actions"><button class="secondary" type="button" onclick="clearForm()">Limpiar</button><button class="primary" type="button" onclick="window.print()">Imprimir / Guardar PDF</button></div>
+:root {
+  --navy: #17365d;
+  --blue: #245b8f;
+  --bg: #f3f6fa;
+  --line: #d9e1ea;
+  --muted: #647184;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #1e2938;
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 22px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 2px 12px #10243d22;
+}
+
+header .small {
+  font-size: 12px;
+  opacity: .8;
+  letter-spacing: .08em;
+}
+
+header h1 {
+  font-size: 21px;
+  margin: 2px 0 0;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 12px 100px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 16px;
+  margin: 0 0 13px;
+  box-shadow: 0 2px 8px #17365d08;
+}
+
+h2 {
+  font-size: 16px;
+  color: var(--navy);
+  margin: 0 0 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.field.full {
+  grid-column: 1/-1;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 650;
+  color: #48566a;
+}
+
+input, textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 12px;
+  background: white;
+  color: #1e2938;
+  font: inherit;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #245b8f1c;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.fixed {
+  background: #f7f9fc;
+  color: #526174;
+  padding: 11px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.seller {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.seller-logo {
+  width: 105px;
+  height: 105px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.seller-info {
+  min-width: 0;
+}
+
+.item {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+  background: #fbfcfe;
+}
+
+.itemtop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.itemgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.itemgrid .desc {
+  grid-column: 1/-1;
+}
+
+.itemtotal {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 15px;
+  font: 600 15px system-ui;
+  cursor: pointer;
+}
+
+.add {
+  background: #e8f0f8;
+  color: var(--navy);
+  width: 100%;
+  margin-top: 4px;
+}
+
+.remove {
+  background: #fff0f0;
+  color: #a33;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.summary {
+  background: #f4f8fc;
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.sumrow {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  color: #526174;
+}
+
+.sumrow.total {
+  border-top: 1px solid #cbd5e1;
+  margin-top: 6px;
+  padding-top: 12px;
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffffed;
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  padding: 12px;
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  z-index: 6;
+}
+
+.actions button {
+  flex: 1;
+  max-width: 360px;
+}
+
+.primary {
+  background: var(--navy);
+  color: white;
+}
+
+.secondary {
+  background: #e8eef5;
+  color: var(--navy);
+}
+
+@media(max-width:420px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .actions button {
+    font-size: 14px;
+    padding: 12px 8px;
+  }
+
+  .seller-logo {
+    width: 85px;
+    height: 85px;
+  }
+}
+
+/* CONFIGURACIÓN DE IMPRESIÓN */
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@media print {
+  html, body {
+    width: 194mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    font-size: 10px;
+  }
+
+  header,
+  .actions,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 0;
+    border-radius: 0;
+    padding: 5px 0;
+    margin: 0;
+    break-inside: avoid;
+  }
+
+  h2 {
+    font-size: 12px;
+    margin: 0 0 5px;
+  }
+
+  .seller {
+    gap: 12px;
+  }
+
+  .seller-logo {
+    width: 75px;
+    height: 75px;
+  }
+
+  .fixed {
+    padding: 5px;
+    font-size: 10px;
+  }
+
+  input, textarea {
+    border: 0;
+    border-radius: 0;
+    padding: 2px 0;
+    box-shadow: none !important;
+    background: transparent;
+    font-size: 10px;
+  }
+
+  textarea {
+    min-height: 25px;
+  }
+
+  label {
+    font-size: 10px;
+  }
+
+  .item {
+    break-inside: avoid;
+    padding: 5px;
+    margin: 4px 0;
+  }
+
+  .itemtop {
+    margin-bottom: 4px;
+  }
+
+  .itemgrid {
+    gap: 5px;
+  }
+
+  .itemtotal {
+    margin-top: 3px;
+  }
+
+  .summary {
+    background: white;
+    border: 1px solid #bbb;
+    padding: 7px;
+  }
+
+  .sumrow {
+    padding: 3px 0;
+  }
+
+  .sumrow.total {
+    font-size: 15px;
+    padding-top: 6px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="small">PRESUPUESTO</div>
+  <h1>Nuevo presupuesto</h1>
+</header>
+
+<main id="documento">
+
+<section class="card">
+  <h2>Datos del vendedor</h2>
+  <div class="fixed seller">
+    <img src="Logo.webp" class="seller-logo" alt="Logo AP Sports">
+    <div class="seller-info">
+      <b>Ojeda Erica Sabrina</b><br>
+      Francia 363, Moreno, Buenos Aires<br>
+      Tel. 1130093257 · CUIT 27-31555802-1
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Datos del comprador</h2>
+  <div class="grid">
+
+    <div class="field full">
+      <label for="buyer">Nombre / razón social</label>
+      <input id="buyer" autocomplete="name" placeholder="Nombre del comprador">
+    </div>
+
+    <div class="field full">
+      <label for="address">Dirección</label>
+      <input id="address" autocomplete="street-address" placeholder="Dirección">
+    </div>
+
+    <div class="field full">
+      <label for="cuit">CUIT</label>
+      <input id="cuit" inputmode="numeric" placeholder="CUIT">
+    </div>
+
+  </div>
+</section>
+
+<section class="card">
+  <h2>Datos del presupuesto</h2>
+  <div class="grid">
+
+    <div class="field">
+      <label for="date">Fecha</label>
+      <input id="date" type="date">
+    </div>
+
+    <div class="field">
+      <label for="validity">Validez (días)</label>
+      <input id="validity" type="number" min="0" step="1" inputmode="numeric" placeholder="Ej. 10">
+    </div>
+
+  </div>
+</section>
+
+<section class="card">
+  <h2>Productos o servicios</h2>
+  <div id="items"></div>
+  <button class="add no-print" type="button" onclick="addItem()">
+    ＋ Agregar producto o servicio
+  </button>
+</section>
+
+<section class="card">
+  <h2>Costo de envío</h2>
+  <div class="field">
+    <label for="shipping">Costo de envío ($)</label>
+    <input id="shipping" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+  </div>
+</section>
+
+<section class="card">
+  <h2>Condiciones</h2>
+  <div class="grid">
+
+    <div class="field full">
+      <label for="payment">Forma de pago</label>
+      <input id="payment" placeholder="Ej. Transferencia bancaria">
+    </div>
+
+    <div class="field full">
+      <label for="delivery">Forma de envío / entrega</label>
+      <textarea id="delivery" placeholder="Indicar modalidad y quién asume el costo"></textarea>
+    </div>
+
+  </div>
+</section>
+
+<section class="card">
+  <h2>Resumen</h2>
+  <div class="summary">
+
+    <div class="sumrow">
+      <span>Subtotal</span>
+      <b id="subtotal">$ 0</b>
+    </div>
+
+    <div class="sumrow">
+      <span>Envío</span>
+      <b id="shipview">$ 0</b>
+    </div>
+
+    <div class="sumrow total">
+      <span>Total</span>
+      <span id="grand">$ 0</span>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<div class="actions">
+  <button class="secondary" type="button" onclick="clearForm()">Limpiar</button>
+  <button class="primary" type="button" onclick="savePDF()">Guardar PDF</button>
+</div>
+
 <script>
-const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(Number(n)||0);
-function addItem(){const el=document.createElement('div');el.className='item';el.innerHTML=`<div class="itemtop"><span>Ítem</span><button type="button" class="remove no-print" onclick="this.closest('.item').remove();renumber();calc()">Quitar</button></div><div class="itemgrid"><div class="field desc"><label>Descripción</label><input class="descinput" placeholder="Producto o servicio"></div><div class="field"><label>Unidades</label><input class="qty" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div><div class="field"><label>Precio unitario ($)</label><input class="price" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div></div><div class="itemtotal">Total: <span class="lineTotal" style="margin-left:8px">$ 0</span></div>`;el.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));document.getElementById('items').appendChild(el);renumber();calc()}
-function renumber(){document.querySelectorAll('.item').forEach((el,i)=>el.querySelector('.itemtop span').textContent='Ítem '+(i+1))}
-function num(v){return Math.max(0,Number(v)||0)}
-function calc(){let sub=0;document.querySelectorAll('.item').forEach(el=>{let t=num(el.querySelector('.qty').value)*num(el.querySelector('.price').value);sub+=t;el.querySelector('.lineTotal').textContent=money(t)});let ship=num(document.getElementById('shipping').value);document.getElementById('subtotal').textContent=money(sub);document.getElementById('shipview').textContent=money(ship);document.getElementById('grand').textContent=money(sub+ship)}
-function clearForm(){if(!confirm('¿Borrar todos los datos del formulario?'))return;document.querySelectorAll('main input,main textarea').forEach(x=>x.value='');document.getElementById('items').innerHTML='';addItem();calc()}
-document.getElementById('shipping').addEventListener('input',calc);addItem();
-window.addEventListener('beforeprint',()=>{const main=document.querySelector('main');main.style.zoom='1';const scale=Math.min(1,1045/main.scrollHeight);main.style.zoom=String(scale)});
-window.addEventListener('afterprint',()=>{document.querySelector('main').style.zoom=''});
-</script></body></html>
+const money = n => new Intl.NumberFormat('es-AR', {
+  style: 'currency',
+  currency: 'ARS',
+  maximumFractionDigits: 0,
+  minimumFractionDigits: 0
+}).format(Number(n) || 0);
+
+function addItem() {
+  const el = document.createElement('div');
+  el.className = 'item';
+
+  el.innerHTML = `
+    <div class="itemtop">
+      <span>Ítem</span>
+      <button type="button" class="remove no-print"
+        onclick="this.closest('.item').remove();renumber();calc()">
+        Quitar
+      </button>
+    </div>
+
+    <div class="itemgrid">
+      <div class="field desc">
+        <label>Descripción</label>
+        <input class="descinput" placeholder="Producto o servicio">
+      </div>
+
+      <div class="field">
+        <label>Unidades</label>
+        <input class="qty" type="number" min="0" step="any"
+          inputmode="decimal" placeholder="0">
+      </div>
+
+      <div class="field">
+        <label>Precio unitario ($)</label>
+        <input class="price" type="number" min="0" step="1"
+          inputmode="numeric" placeholder="0">
+      </div>
+    </div>
+
+    <div class="itemtotal">
+      Total: <span class="lineTotal" style="margin-left:8px">$ 0</span>
+    </div>
+  `;
+
+  el.querySelectorAll('input').forEach(input => {
+    input.addEventListener('input', calc);
+  });
+
+  document.getElementById('items').appendChild(el);
+  renumber();
+  calc();
+}
+
+function renumber() {
+  document.querySelectorAll('.item').forEach((el, i) => {
+    el.querySelector('.itemtop span').textContent = 'Ítem ' + (i + 1);
+  });
+}
+
+function num(value) {
+  return Math.max(0, Number(value) || 0);
+}
+
+function calc() {
+  let subtotal = 0;
+
+  document.querySelectorAll('.item').forEach(el => {
+    const quantity = num(el.querySelector('.qty').value);
+    const price = num(el.querySelector('.price').value);
+    const total = quantity * price;
+
+    subtotal += total;
+    el.querySelector('.lineTotal').textContent = money(total);
+  });
+
+  const shipping = num(document.getElementById('shipping').value);
+
+  document.getElementById('subtotal').textContent = money(subtotal);
+  document.getElementById('shipview').textContent = money(shipping);
+  document.getElementById('grand').textContent = money(subtotal + shipping);
+}
+
+function clearForm() {
+  if (!confirm('¿Borrar todos los datos del formulario?')) return;
+
+  document.querySelectorAll('main input, main textarea').forEach(input => {
+    input.value = '';
+  });
+
+  document.getElementById('items').innerHTML = '';
+  addItem();
+  calc();
+}
+
+/* Preparar el documento para imprimir en A4 */
+function savePDF() {
+  const main = document.getElementById('documento');
+
+  // Esperar a que el logo esté cargado antes de imprimir.
+  const logo = document.querySelector('.seller-logo');
+
+  if (logo && !logo.complete) {
+    logo.onload = () => window.print();
+    logo.onerror = () => window.print();
+  } else {
+    window.print();
+  }
+}
+
+/* Ajuste automático de escala para intentar mantener una sola hoja */
+let previousZoom = '';
+
+window.addEventListener('beforeprint', () => {
+  const main = document.getElementById('documento');
+
+  previousZoom = main.style.zoom;
+  main.style.zoom = '1';
+
+  requestAnimationFrame(() => {
+    const printableHeight = 1060;
+    const contentHeight = main.scrollHeight;
+
+    if (contentHeight > printableHeight) {
+      main.style.zoom = Math.max(0.45, printableHeight / contentHeight).toString();
+    }
+  });
+});
+
+window.addEventListener('afterprint', () => {
+  document.getElementById('documento').style.zoom = previousZoom;
+});
+
+document.getElementById('shipping').addEventListener('input', calc);
+
+addItem();
+</script>
+
+</body>
+</html>
