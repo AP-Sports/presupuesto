@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#17365d">
 <title>Presupuesto AP Sports</title>
 <link rel="icon" type="image/webp" href="https://ap-sports.github.io/presupuesto/Logo.webp">
+<link rel="manifest" href="manifest.webmanifest">
 
 <style>
 :root {
@@ -636,6 +637,14 @@ window.addEventListener('afterprint', () => {
 document.getElementById('shipping').addEventListener('input', calc);
 
 addItem();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(error => console.error("No se pudo registrar el service worker:", error));
+  });
+}
 </script>
 
 </body>
